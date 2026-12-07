@@ -1,14 +1,14 @@
 # module comptes
-
 # Les classes de comptes : Compte, CompteCourant, CompteEpargne
 
 class Compte :
-    def __init__(self, titulaire, solde=0):
+    def __init__(self, titulaire, solde=0, devise="XOF"):
         self.titulaire = titulaire
         self._solde = solde 
+        self.devise = devise 
 
     def __str__(self):
-        return f"{self.titulaire} a {self.solde} FCFA dans son compte"
+        return f"{self.titulaire} a {self.solde} {self.devise} dans son compte"
     
     @property
     def solde(self):
@@ -31,8 +31,8 @@ class Compte :
 # Ajouter CompteCourant
 
 class CompteCourant(Compte):
-    def __init__(self, titulaire, solde=0, decouvert = 5000):
-        super().__init__(titulaire, solde)
+    def __init__(self, titulaire, solde=0, decouvert = 5000, devise="XOF" ):
+        super().__init__(titulaire, solde, devise)
         self.decouvert = decouvert
 
     def retirer(self, montant):
@@ -44,8 +44,8 @@ class CompteCourant(Compte):
 
 #  Ajouter CompteEpargne
 class CompteEpargne(Compte):
-    def __init__(self, titulaire, solde=0, taux = 0.03):
-        super().__init__(titulaire, solde)
+    def __init__(self, titulaire, solde=0, taux = 0.03, devise="XOF"):
+        super().__init__(titulaire, solde, devise)
         self.taux = taux
 
 # definir taux d'interêt    

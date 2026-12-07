@@ -3,7 +3,7 @@ __pycache__/
 *.pyc
 
 # Environnements virtuels
-venv 
-
-# Serets
+.venv 
+.vscode
+# Serets API
 .env

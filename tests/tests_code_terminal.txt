@@ -1,0 +1,62 @@
+# Test 3 : même devise (court-circuit, pas d'appel API)
+python -c "from portefeuille.taux import obtenir_taux; print(obtenir_taux('XOF', 'XOF'))"
+# Attendu : 1.0
+
+# Test 4 : conversion XOF → EUR
+python -c "from portefeuille.taux import convertir; print(convertir(10000, 'XOF', 'EUR'))"
+# Attendu : ~15.24
+
+# Test 5 : conversion EUR → XOF
+python -c "from portefeuille.taux import convertir; print(convertir(100, 'EUR', 'XOF'))"
+# Attendu : ~65595.7
+
+# Test 6 : même devise (pas d'appel API)
+python -c "from portefeuille.taux import convertir; print(convertir(100, 'EUR', 'EUR'))"
+# Attendu : 100
+
+# test conversion
+python -c "
+from portefeuille.taux import obtenir_taux
+
+taux = obtenir_taux('EUR')
+print(f'Taux : {taux}')
+print(f'Montant converti : {10000 * taux}')
+"
+
+# Test de virements 
+python -c "
+from portefeuille.comptes import Compte
+from portefeuille.virements import virement
+
+src = Compte('Awa', 65600, 'XOF')
+dst = Compte('Koffi', 0, 'EUR')
+virement(src, dst, 65600)
+print(src)
+print(dst)
+"
+# test erreur solde insufisant
+python -c "
+from portefeuille.comptes import Compte
+from portefeuille.virements import virement
+
+src = Compte('Awa', 1000, 'XOF')
+dst = Compte('Koffi', 0, 'EUR')
+
+try:
+    virement(src, dst, 50000)
+except ValueError as e:
+    print('Erreur capturée :', e)
+    print('Source :', src)
+    print('Destination :', dst)
+"
+
+# Test normal (avec Internet)
+python -c "from portefeuille.taux import obtenir_taux; print(obtenir_taux('EUR', 'XOF'))"
+# → 655.957
+
+# Test fallback (coupe Internet)
+# 1. Coupe ton Wi-Fi
+# 2. Relance :
+python -c "from portefeuille.taux import obtenir_taux; print(obtenir_taux('EUR', 'XOF'))"
+# → ⚠️  API indisponible (...) : taux de secours utilisé
+# → 655.957 (depuis le JSON)
